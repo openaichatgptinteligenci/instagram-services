@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>InstaPro - Acesso & Recuperação de Contas</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Roboto&display=swap');
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #010a13, #001f29, #003354);
+    color: #cce7ff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    background: #002b5c;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    box-shadow: 0 0 20px #00e6ff88;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  header h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.8rem;
+    color: #00e6ff;
+    margin: 0;
+    text-shadow: 0 0 8px #00e6ff99;
+  }
+
+  header p {
+    margin: 0.3rem 0 0 0;
+    font-weight: 600;
+    color: #a0f0ffcc;
+    font-size: 1.1rem;
+  }
+
+  main {
+    flex-grow: 1;
+    max-width: 900px;
+    margin: 2rem auto 3rem auto;
+    padding: 0 1rem;
+  }
+
+  section {
+    background: rgba(0, 30, 60, 0.7);
+    border-radius: 15px;
+    padding: 1.8rem 2rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 0 15px #00e6ff88;
+  }
+
+  section h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: #00e6ff;
+    font-size: 1.9rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 6px #00e6ffcc;
+  }
+
+  section p, section ul {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #cce7ff;
+  }
+
+  ul {
+    padding-left: 1.2rem;
+  }
+
+  ul li {
+    margin-bottom: 0.6rem;
+  }
+
+  .price {
+    text-align: center;
+    font-size: 2.4rem;
+    color: #00ffea;
+    font-weight: 700;
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 10px #00ffeabb;
+  }
+
+  .btn-buy {
+    display: block;
+    max-width: 300px;
+    margin: 0 auto;
+    background: #00e6ff;
+    color: #002b5c;
+    text-align: center;
+    padding: 1rem 2rem;
+    font-weight: 700;
+    font-size: 1.25rem;
+    border-radius: 30px;
+    text-decoration: none;
+    box-shadow: 0 0 12px #00e6ffcc;
+    transition: background 0.3s ease, transform 0.25s ease;
+  }
+  .btn-buy:hover {
+    background: #00b8cc;
+    box-shadow: 0 0 25px #00b8ccdd;
+    transform: scale(1.07);
+  }
+
+  /* Feedback carousel */
+
+  .feedbacks-container {
+    position: relative;
+    overflow: hidden;
+    height: 130px;
+    border-radius: 15px;
+    background: rgba(0, 230, 255, 0.12);
+    box-shadow: 0 0 15px #00e6ff99;
+    padding: 1rem 1.5rem;
+  }
+
+  .feedback {
+    position: absolute;
+    opacity: 0;
+    top: 20px;
+    width: 100%;
+    transition: opacity 0.8s ease;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: #ccf8ff;
+  }
+
+  .feedback.active {
+    opacity: 1;
+    position: relative;
+    top: 0;
+  }
+
+  .feedback .author {
+    display: block;
+    margin-top: 8px;
+    font-weight: 700;
+    color: #00e6ff;
+    font-style: normal;
+    text-shadow: 0 0 6px #00e6ffbb;
+  }
+
+  /* Feedback form */
+
+  form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: rgba(0, 230, 255, 0.08);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px #00e6ff88;
+  }
+
+  form label {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+    color: #00e6ff;
+    text-shadow: 0 0 4px #00e6ffbb;
+  }
+
+  form textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    resize: vertical;
+    font-size: 1rem;
+    font-family: inherit;
+  }
+
+  form button {
+    margin-top: 12px;
+    background: #00e6ff;
+    border: none;
+    color: #002b5c;
+    font-weight: 700;
+    font-size: 1.2rem;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 0 12px #00e6ffcc;
+    transition: background 0.3s ease;
+  }
+  form button:hover {
+    background: #00b8cc;
+  }
+
+  /* Responsive */
+
+  @media(max-width:600px){
+    header h1 {
+      font-size: 2rem;
+    }
+    section h2 {
+      font-size: 1.5rem;
+    }
+    .price {
+      font-size: 2rem;
+    }
+    .btn-buy {
+      font-size: 1rem;
+      max-width: 100%;
+      padding: 1rem;
+    }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>InstaPro</h1>
+    <p>Mais de 6 anos de experiência em recuperação de contas do Instagram</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Por que escolher o InstaPro?</h2>
+      <p>Somos especialistas em recuperação de contas do Instagram com uma taxa de sucesso superior a 95%. Trabalhamos com total discrição e rapidez para garantir sua satisfação.</p>
+      <ul>
+        <li>✔ Equipe experiente desde 2018</li>
+        <li>✔ Atendimento 24/7</li>
+        <li>✔ Processo sigiloso e seguro</li>
+        <li>✔ Preço fixo: R$ 60,00 por conta</li>
+        <li>✔ Suporte dedicado e personalizado</li>
+      </ul>
+      <div class="price">R$ 60,00</div>
+      <a href="https://wa.me/5544998329604?text=Ol%C3%A1%2C%20quero%20adquirir%20os%20seus%20servi%C3%A7os%20de%20recupera%C3%A7%C3%A3o%20de%20conta%20do%20Instagram." target="_blank" class="btn-buy">Comprar Agora no WhatsApp</a>
+    </section>
+
+    <section>
+      <h2>O que nossos clientes dizem</h2>
+      <div class="feedbacks-container" aria-live="polite" aria-atomic="true">
+        <div class="feedback active">
+          "O InstaPro recuperou minha conta em poucas horas! Profissionais sérios e eficientes."
+          <span class="author">- Lucas M.</span>
+        </div>
+        <div class="feedback">
+          "Recomendo demais, atendimento rápido e total sigilo. Minha conta voltou ao normal."
+          <span class="author">- Fernanda S.</span>
+        </div>
+        <div class="feedback">
+          "Confiança total, serviço impecável e preço justo. Nota 10!"
+          <span class="author">- Rafael T.</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Deixe seu feedback (somente para você)</h2>
+      <form id="feedbackForm">
+        <label for="feedbackInput">Escreva sua opinião ou experiência:</label>
+        <textarea id="feedbackInput" placeholder="Digite seu feedback aqui..." maxlength="300" required></textarea>
+        <button type="submit">Salvar Feedback</button>
+      </form>
+      <section id="userFeedbackSection" style="margin-top:20px; display:none;">
+        <h3>Seu feedback salvo:</h3>
+        <blockquote id="userFeedbackText" style="font-style: italic; background: rgba(0, 230, 255, 0.15); padding: 15px; border-radius: 10px; color:#bdfdff; box-shadow: 0 0 8px #00e6ffcc;"></blockquote>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 InstaPro - Todos os direitos reservados.<br />
+    Este site é uma simulação fictícia para fins educacionais.
+  </footer>
+
+  <script>
+    const feedbacks = document.querySelectorAll('.feedback');
+    let current = 0;
+
+    function showFeedback(index) {
+      feedbacks.forEach((fb, i) => {
+        fb.classList.toggle('active', i === index);
+      });
+    }
+
+    setInterval(() => {
+      current = (current + 1) % feedbacks.length;
+      showFeedback(current);
+    }, 5000);
+
+    // Feedback form logic with localStorage
+    const form = document.getElementById('feedbackForm');
+    const input = document.getElementById('feedbackInput');
+    const userFeedbackSection = document.getElementById('userFeedbackSection');
+    const userFeedbackText = document.getElementById('userFeedbackText');
+
+    // Load saved feedback if any
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem('userFeedback');
+      if(saved) {
+        userFeedbackText.textContent = saved;
+        userFeedbackSection.style.display = 'block';
+      }
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = input.value.trim();
+      if(val.length > 0){
+        localStorage.setItem('userFeedback', val);
+        userFeedbackText.textContent = val;
+        userFeedbackSection.style.display = 'block';
+        input.value = '';
+      }
+    });
+  </script>
+</body>
+</html>
